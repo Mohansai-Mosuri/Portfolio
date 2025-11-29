@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohansai Mosuri | Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --bg-color: #0a192f;
+            --text-primary: #ccd6f6;
+            --text-secondary: #8892b0;
+            --accent: #64ffda; /* Neon Cyan for Cyber feel */
+            --card-bg: #112240;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- Layout Utilities --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Header / Nav --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .hero-content h3 {
+            color: var(--accent);
+            font-weight: normal;
+            font-family: monospace;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            color: #e6f1ff;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            max-width: 500px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin-right: 15px;
+        }
+
+        .btn:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        /* --- Section Titles --- */
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            color: #e6f1ff;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 200px;
+            height: 1px;
+            background: #233554;
+            margin-left: 20px;
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        
+        .skill-card:hover { transform: translateY(-5px); }
+
+        .skill-category {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+
+        /* --- Projects Section --- */
+        .project-card {
+            background: var(--card-bg);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7);
+        }
+
+        .project-card:hover { transform: translateY(-5px); }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .folder-icon { color: var(--accent); font-size: 2rem; }
+        .project-links a { color: var(--text-primary); margin-left: 15px; font-size: 1.2rem; }
+        .project-links a:hover { color: var(--accent); }
+
+        .project-title { font-size: 1.5rem; color: #e6f1ff; margin-bottom: 10px; }
+        
+        .project-desc { 
+            color: var(--text-secondary); 
+            margin-bottom: 20px; 
+            font-size: 0.95rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- Contact Section --- */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content h2 { font-size: 2.5rem; color: #e6f1ff; margin-bottom: 20px; }
+        .contact-content p { color: var(--text-secondary); margin-bottom: 40px; }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content h2 { font-size: 2rem; }
+            .nav-links { display: none; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">M.M.</div>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h3>Hi, my name is</h3>
+                <h1>Mohansai Mosuri.</h1>
+                <h2>I build and secure things for the web.</h2>
+                <p>
+                    I'm a final-year Computer Science student specializing in 
+                    Full Stack Development and Cybersecurity. I build accessible, 
+                    pixel-perfect interfaces and ensure they are secure from vulnerabilities.
+                </p>
+                <a href="#projects" class="btn">Check out my work</a>
+                <a href="https://github.com/Mohansai-Mosuri" class="btn">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div style="color: var(--text-secondary); max-width: 700px;">
+                <p>
+                    Hello! My name is Mohansai and I enjoy creating things that live on the internet, while making sure they are safe. 
+                    I am currently completing my B.Tech at <strong>Avanthi Institute of Engineering & Technology</strong>.
+                </p>
+                <br>
+                <p>
+                    My main focus these days is building full-stack applications (SocialSync) and exploring security tools like FIMs and Network Scanners.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-category">LANGUAGES</div>
+                    <ul>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> Python</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> C++</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> JavaScript (ES6+)</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-category">WEB DEV</div>
+                    <ul>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> React.js & Node.js</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> Electron.js</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> HTML5 / CSS3</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-category">CYBERSECURITY</div>
+                    <ul>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> Wireshark & Nmap</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> Burp Suite</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> Cryptography</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-category">DATABASES & TOOLS</div>
+                    <ul>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> MySQL & MongoDB</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> Git & Linux</li>
+                        <li><i class="fas fa-caret-right" style="color:var(--accent)"></i> VS Code</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+
+            <div class="project-card">
+                <div class="project-top">
+                    <div class="folder-icon"><i class="far fa-folder"></i></div>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <h3 class="project-title">SocialSync Dashboard</h3>
+                <div class="project-desc">
+                    An all-in-one desktop application consolidating WhatsApp, Instagram, and Discord into a single workspace. Features isolated sandboxed sessions for privacy and prevents cross-site tracking.
+                </div>
+                <div class="project-tech">
+                    <span>Electron.js</span>
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>Tailwind</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-top">
+                    <div class="folder-icon"><i class="far fa-folder"></i></div>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <h3 class="project-title">Browser-Based FIM</h3>
+                <div class="project-desc">
+                    A File Integrity Monitor that runs in the browser. It calculates cryptographic hashes (SHA-256) of local files to detect unauthorized changes or tampering without uploading data to a server.
+                </div>
+                <div class="project-tech">
+                    <span>JavaScript</span>
+                    <span>Web Crypto API</span>
+                    <span>HTML5</span>
+                    <span>Security</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-top">
+                    <div class="folder-icon"><i class="far fa-folder"></i></div>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <h3 class="project-title">SkyCast Weather App</h3>
+                <div class="project-desc">
+                    A responsive weather dashboard featuring real-time data and 5-day forecasting. Includes automatic user geolocation using the Open-Meteo API.
+                </div>
+                <div class="project-tech">
+                    <span>JavaScript</span>
+                    <span>Open-Meteo API</span>
+                    <span>Geolocation API</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 style="color: var(--accent);">Get In Touch</h2>
+                <h1 style="font-size: 3rem; margin-bottom: 20px;">Let's Connect</h1>
+                <p>
+                    I am currently looking for new opportunities in Software Development and Cybersecurity. 
+                    Whether you have a question or just want to say hi, my inbox is always open!
+                </p>
+                <div style="margin-bottom: 30px;">
+                    <a href="mailto:mohansai8328@gmail.com" class="btn">Say Hello</a>
+                </div>
+                
+                <div style="font-size: 1.5rem; display: flex; justify-content: center; gap: 20px;">
+                    <a href="https://github.com/Mohansai-Mosuri"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/mohansai-mosuri"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:mohansai8328@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem;">+91 9052217556</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by Mohansai Mosuri</p>
+    </footer>
+
+</body>
+</html>
